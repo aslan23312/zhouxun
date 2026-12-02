@@ -1,0 +1,46 @@
+.card {
+  background: #fff;
+  border-radius: 14rpx;
+  margin-bottom: 18rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(74,144,217,0.06);
+}
+
+.card-img-wrap { position: relative; }
+.card-img { width: 100%; height: 300rpx; display: block; }
+.card-tag {
+  position: absolute; top: 16rpx; left: 16rpx;
+  background: rgba(74,144,217,0.85); color: #fff;
+  font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 6rpx;
+}
+
+.card-body { padding: 20rpx 22rpx; }
+
+.card-title {
+  font-size: 32rpx; font-weight: bold; color: #333;
+  line-height: 1.45; margin-bottom: 12rpx;
+  overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+
+.audit-tag {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #F5A623;
+  background: #FFF8E1;
+  padding: 4rpx 14rpx;
+  border-radius: 6rpx;
+  margin-bottom: 12rpx;
+}
+.audit-rejected {
+  color: #E05555;
+  background: #FDE8E8;
+}
+
+.card-meta {
+  display: flex; align-items: center;
+  font-size: 22rpx; color: #B0BEC5;
+}
+.meta-name { color: #7C8FA0; margin-right: 12rpx; }
+.meta-date { color: #B0BEC5; margin-right: 12rpx; }
+.meta-stats { margin-left: auto; color: #B0BEC5; }

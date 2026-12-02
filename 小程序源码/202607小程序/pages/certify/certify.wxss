@@ -1,0 +1,33 @@
+/* 自定义导航栏 */
+.custom-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 99; background: #4A90D9; }
+.nav-body { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
+.nav-title { color: #fff; font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+.nav-back { position: absolute; left: 0; top: 0; bottom: 0; width: 88rpx; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 40rpx; line-height: 1; }
+
+/* 认证状态卡 */
+.cert-status {
+  background: linear-gradient(135deg, #4A90D9, #2E6BA8);
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20rpx;
+}
+.cert-status-icon { font-size: 72rpx; display: block; }
+.cert-status-title { font-size: 34rpx; font-weight: bold; display: block; margin-top: 10rpx; }
+.cert-status-sub { font-size: 24rpx; opacity: 0.9; display: block; margin-top: 8rpx; }
+
+/* 表单卡片 */
+.tool-card {
+  background: #fff; border-radius: 14rpx;
+  padding: 28rpx; margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74,144,217,0.06);
+}
+.tool-card-title { font-size: 30rpx; font-weight: bold; color: #333; display: block; margin-bottom: 20rpx; }
+
+.cert-tip {
+  display: block;
+  font-size: 22rpx; color: #A0B4C8;
+  margin-top: 16rpx; line-height: 1.6;
+  text-align: center;
+}

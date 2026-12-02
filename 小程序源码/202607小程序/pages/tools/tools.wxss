@@ -1,0 +1,52 @@
+/* 自定义导航栏 */
+.custom-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 99; background: #4A90D9; }
+.nav-body { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
+.nav-title { color: #fff; font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+.nav-back { position: absolute; left: 0; top: 0; bottom: 0; width: 88rpx; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 40rpx; line-height: 1; }
+
+/* 工具 Tab */
+.tool-tabs {
+  display: flex; background: #fff; border-radius: 10rpx;
+  margin-bottom: 16rpx; overflow: hidden;
+}
+.tool-tab {
+  flex: 1; text-align: center; padding: 20rpx 0;
+  font-size: 26rpx; color: #8C9FB0;
+  border-bottom: 4rpx solid transparent;
+}
+.tt-on { color: #4A90D9; border-bottom-color: #4A90D9; font-weight: bold; }
+
+/* 工具卡片 */
+.tool-card {
+  background: #fff; border-radius: 14rpx;
+  padding: 28rpx; margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74,144,217,0.06);
+}
+.tool-card-title {
+  font-size: 30rpx; font-weight: bold; color: #333;
+  display: block; margin-bottom: 20rpx;
+}
+.tool-result {
+  margin-top: 24rpx; padding: 24rpx;
+  background: #E8F0FA; border-radius: 12rpx;
+  text-align: center;
+}
+.tool-result-label { font-size: 24rpx; color: #8C9FB0; display: block; }
+.tool-result-value { font-size: 40rpx; font-weight: bold; color: #4A90D9; display: block; margin-top: 8rpx; }
+
+/* 换算结果 */
+.conv-result {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #4A90D9;
+  font-weight: bold;
+}
+
+/* 船舶规范 */
+.spec-name {
+  font-size: 30rpx; font-weight: bold; color: #4A90D9;
+  display: block; margin-bottom: 16rpx;
+}
+.spec-row { display: flex; justify-content: space-between; padding: 12rpx 0; border-bottom: 1rpx solid #EEF2F6; }
+.spec-lbl { font-size: 26rpx; color: #8C9FB0; }
+.spec-val { font-size: 26rpx; color: #333; }

@@ -1,0 +1,109 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">招聘求职</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+
+<!-- 右下角悬浮圆钮 -->
+<view class="fab" wx:if="{{view == 'list'}}" bindtap="onFabTap">
+  <text class="fab-icon">💼</text>
+</view>
+
+<!-- 职位列表 -->
+<view class="container" wx:if="{{view == 'list'}}">
+  <view class="job-filters">
+    <text class="job-filter {{filter == 'container' ? 'jf-on' : ''}}" bindtap="onFilter" data-f="container">集装箱</text>
+    <text class="job-filter {{filter == 'lng' ? 'jf-on' : ''}}" bindtap="onFilter" data-f="lng">LNG</text>
+    <text class="job-filter {{filter == 'shipyard' ? 'jf-on' : ''}}" bindtap="onFilter" data-f="shipyard">船厂</text>
+    <text class="job-filter {{filter == 'training' ? 'jf-on' : ''}}" bindtap="onFilter" data-f="training">培训</text>
+  </view>
+
+  <view class="job-card" wx:for="{{jobList}}" wx:key="id" bindtap="onJobTap" data-id="{{item.id}}">
+    <view class="job-top">
+      <text class="job-title">{{item.title}}</text>
+      <text class="job-salary">{{item.salary}}</text>
+    </view>
+    <text class="job-company">{{item.company}} · {{item.location}}</text>
+  </view>
+  <view class="empty" wx:if="{{jobList.length == 0}}"><text class="empty-icon">💼</text><text>暂无职位</text></view>
+</view>
+
+<!-- 职位详情 -->
+<view class="container" wx:if="{{view == 'detail'}}">
+  <view class="tool-card">
+    <text class="job-detail-title">{{currentJob.title}}</text>
+    <text class="job-detail-salary">{{currentJob.salary}}</text>
+    <view class="job-detail-meta">
+      <text>{{currentJob.company}}</text>
+      <text>{{currentJob.location}}</text>
+    </view>
+    <view class="job-detail-sec">
+      <text class="job-detail-lbl">任职要求</text>
+      <text class="job-detail-txt">{{currentJob.requirements}}</text>
+    </view>
+    <view class="job-detail-sec">
+      <text class="job-detail-lbl">职位描述</text>
+      <text class="job-detail-txt">{{currentJob.description}}</text>
+    </view>
+    <button class="btn-primary" bindtap="onApply" style="width:100%;">一键投递</button>
+  </view>
+</view>
+
+<!-- 简历 -->
+<view class="container" wx:if="{{view == 'resume'}}">
+  <view class="tool-card">
+    <text class="tool-card-title">我的简历</text>
+    <view class="form-group"><view class="form-label">姓名 *</view><input class="form-input" placeholder="姓名" value="{{resume.name}}" data-f="name" bindinput="onResumeInput" /></view>
+    <view class="form-group"><view class="form-label">手机号 *</view><input class="form-input" type="number" placeholder="手机号" value="{{resume.phone}}" data-f="phone" bindinput="onResumeInput" /></view>
+    <view class="form-group"><view class="form-label">学历</view><input class="form-input" placeholder="如：本科" value="{{resume.education}}" data-f="education" bindinput="onResumeInput" /></view>
+    <view class="form-group"><view class="form-label">工作经历</view><textarea class="form-textarea" placeholder="工作经历..." value="{{resume.experience}}" data-f="experience" bindinput="onResumeInput" /></view>
+    <view class="form-group"><view class="form-label">技能特长</view><textarea class="form-textarea" placeholder="技能、证书..." value="{{resume.skills}}" data-f="skills" bindinput="onResumeInput" /></view>
+    <button class="btn-primary" bindtap="onSaveResume" style="width:100%;">保存简历</button>
+  </view>
+</view>
+
+<!-- 投递记录 -->
+<view class="container" wx:if="{{view == 'apps'}}">
+  <view class="app-item" wx:for="{{appList}}" wx:key="id">
+    <text class="app-title">{{item.job_title}}</text>
+    <view class="app-foot">
+      <text class="app-company">{{item.company}}</text>
+      <text class="app-status">{{item.status == 'pending' ? '已投递' : (item.status == 'viewed' ? '已查看' : '面试中')}}</text>
+    </view>
+    <text wx:if="{{item.status == 'pending'}}" class="app-cancel" bindtap="onCancelApplication" data-id="{{item.id}}">撤销投递</text>
+  </view>
+  <view class="empty" wx:if="{{appList.length == 0}}"><text class="empty-icon">📤</text><text>暂无投递记录</text></view>
+</view>
+
+<!-- 发布职位 -->
+<view class="container" wx:if="{{view == 'publish'}}">
+  <view class="tool-card">
+    <text class="tool-card-title">{{editJobId > 0 ? '编辑职位' : '发布职位'}}</text>
+    <view class="form-group"><view class="form-label">职位名称 *</view><input class="form-input" placeholder="如：远洋集装箱船二副" value="{{pubTitle}}" data-f="Title" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">公司名称</view><input class="form-input" placeholder="公司全称" value="{{pubCompany}}" data-f="Company" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">薪资</view><input class="form-input" placeholder="如：18000-25000元/月" value="{{pubSalary}}" data-f="Salary" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">工作地点</view><input class="form-input" placeholder="如：上海" value="{{pubLocation}}" data-f="Location" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">船型</view><input class="form-input" placeholder="如：集装箱/LNG/散货" value="{{pubShipType}}" data-f="ShipType" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">任职要求</view><textarea class="form-textarea" placeholder="任职要求..." value="{{pubRequirements}}" data-f="Requirements" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">职位描述</view><textarea class="form-textarea" placeholder="职位描述..." value="{{pubDescription}}" data-f="Description" bindinput="onPubInput" /></view>
+    <button class="btn-primary" bindtap="onPublish" style="width:100%;">{{editJobId > 0 ? '保存' : '发布'}}</button>
+    <button class="btn-outline" bindtap="goBack" style="width:100%;margin-top:12rpx;">取消</button>
+  </view>
+</view>
+
+<!-- 我的职位 -->
+<view class="container" wx:if="{{view == 'myjobs'}}">
+  <view class="app-item" wx:for="{{myJobs}}" wx:key="id">
+    <text class="app-title">{{item.title}}</text>
+    <view class="app-foot">
+      <text class="app-company">{{item.company}} · {{item.salary}}</text>
+    </view>
+    <view class="myjob-ops">
+      <text class="myjob-op" bindtap="onEditJob" data-id="{{item.id}}">编辑</text>
+      <text class="myjob-op myjob-op-del" bindtap="onDeleteJob" data-id="{{item.id}}">删除</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{myJobs.length == 0}}"><text class="empty-icon">💼</text><text>还没有发布职位</text></view>
+</view>

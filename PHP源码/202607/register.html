@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>船舶知识平台 - 用户注册</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>用户注册</h2>
+
+    <label for="username">用户名:</label>
+    <input type="text" id="username" name="username"><br><br>
+
+    <label for="password">密码:</label>
+    <input type="password" id="password" name="password"><br><br>
+
+    <label for="gender">性别:</label>
+    <input type="radio" id="male" name="gender" value="male"> 男
+    <input type="radio" id="female" name="gender" value="female"> 女<br><br>
+
+    <label for="email">邮箱:</label>
+    <input type="email" id="email" name="email"><br><br>
+
+    <label for="phone">手机号:</label>
+    <input type="tel" id="phone" name="phone"><br><br>
+
+    <label for="address">地址:</label>
+    <input type="text" id="address" name="address"><br><br>
+
+    <label for="birthdate">出生日期:</label>
+    <input type="date" id="birthdate" name="birthdate"><br><br>
+
+    <input type="button" onclick="register()" value="注册">
+
+    <script type="text/javascript">
+        function register() {
+            $.ajax({
+                type: "POST",
+                url: "api/register.php",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    username: $("#username").val(),
+                    password: $("#password").val(),
+                    gender: $("input[name='gender']:checked").val() || "other",
+                    email: $("#email").val(),
+                    phone: $("#phone").val(),
+                    address: $("#address").val(),
+                    birthdate: $("#birthdate").val()
+                }),
+                dataType: "json",
+                success: function(res) {
+                    // 新API返回格式: {code, msg, data}
+                    alert(res.msg);
+                    if (res.code === 0) {
+                        window.location.href = "login.html";
+                    }
+                },
+                error: function(xhr) {
+                    alert("请求出错！后端返回内容：" + xhr.responseText);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

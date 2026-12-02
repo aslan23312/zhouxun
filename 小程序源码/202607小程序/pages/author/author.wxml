@@ -1,0 +1,96 @@
+<!-- 作者主页（非聊天） -->
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px" wx:if="{{!showChat}}">
+  <view class="nav-body">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">{{author.username || '作者主页'}}</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px" wx:if="{{!showChat}}"></view>
+<block wx:if="{{!showChat}}">
+<view class="container" wx:if="{{author}}">
+  <!-- 头像区域 -->
+  <view class="author-header">
+    <image wx:if="{{authorAvatar}}" class="author-avatar-img" src="{{authorAvatar}}" mode="aspectFill" />
+    <view wx:else class="author-avatar-txt">{{author.username[0]}}</view>
+    <text class="author-name">{{author.username}}<text wx:if="{{author.username == 'admin'}}" class="admin-badge">官方</text><text wx:elif="{{author.is_certified == 1}}" class="cert-badge">✓</text></text>
+    <text class="author-meta">📧 {{author.email || '未填写'}}</text>
+    <text class="author-meta">📍 {{author.address || '未填写'}}</text>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stat-row">
+    <text>{{author.article_count || 0}} 篇文章</text>
+    <text style="margin:0 16rpx;">·</text>
+    <text>{{author.comment_count || 0}} 条评论</text>
+  </view>
+
+  <!-- 私信按钮 -->
+  <view style="padding:0 20rpx;margin-bottom:20rpx;">
+    <button class="btn-primary" wx:if="{{!isSelf}}" bindtap="onStartChat" style="width:100%;">💬 私信 Ta</button>
+  </view>
+
+  <!-- Tab -->
+  <view class="tab-bar">
+    <view class="tab-item {{tab == 'articles' ? 'tab-on' : ''}}" bindtap="switchTab" data-tab="articles">发布的文章</view>
+    <view class="tab-item {{tab == 'comments' ? 'tab-on' : ''}}" bindtap="switchTab" data-tab="comments">发表的评论</view>
+  </view>
+
+  <!-- 文章列表 -->
+  <block wx:if="{{tab == 'articles'}}">
+    <block wx:if="{{articles.length > 0}}">
+      <article-card wx:for="{{articles}}" wx:key="id" article="{{item}}" />
+    </block>
+    <view class="empty" wx:else><text class="empty-icon">📝</text><text>暂未发布文章</text></view>
+  </block>
+
+  <!-- 评论列表 -->
+  <block wx:if="{{tab == 'comments'}}">
+    <block wx:if="{{comments.length > 0}}">
+      <view class="ucmt-item" wx:for="{{comments}}" wx:key="id" bindtap="onCommentTap" data-id="{{item.article_id}}">
+        <text class="ucmt-txt">"{{item.content}}"</text>
+        <text class="ucmt-ref">来自文章：{{item.article_title}}</text>
+        <text class="ucmt-time">{{item.created_at}}</text>
+      </view>
+    </block>
+    <view class="empty" wx:else><text class="empty-icon">💬</text><text>暂未发表评论</text></view>
+  </block>
+</view>
+
+<view class="container" wx:else>
+  <view class="empty" style="padding-top:200rpx;"><text>加载中...</text></view>
+</view>
+</block>
+
+<!-- 私信聊天页（全屏，非fixed） -->
+<block wx:if="{{showChat}}">
+  <view class="chatview" style="padding-top:{{statusBarHeight}}px;">
+    <view class="chatview-hd">
+      <text class="chatview-back" bindtap="onCloseChat">‹</text>
+      <view class="chatview-face">{{author.username[0]}}</view>
+      <view class="chatview-hdinfo">
+        <text class="chatview-name">{{author.username}}</text>
+        <text class="chatview-online">在线</text>
+      </view>
+    </view>
+    <scroll-view class="chatview-msgs" scroll-y="true" scroll-top="{{chatScrollTop}}" scroll-with-animation="true">
+      <block wx:if="{{chatList.length > 0}}">
+        <view wx:for="{{chatList}}" wx:key="id" class="bubble-row {{item.sender_id == currentUserId ? 'bubble-me' : 'bubble-other'}}">
+          <view class="bubble-avatar" wx:if="{{item.sender_id != currentUserId}}">{{author.username[0]}}</view>
+          <view class="bubble-wrap">
+            <view class="bubble-text">{{item.content}}</view>
+            <view class="bubble-meta">
+              <text wx:if="{{item.sender_id == currentUserId}}" class="bubble-read">{{item.is_read == 1 ? '已读' : '未读'}}</text>
+              <text class="bubble-time">{{item.created_at}}</text>
+            </view>
+          </view>
+          <view class="bubble-avatar bubble-avatar-me" wx:if="{{item.sender_id == currentUserId}}">{{currentUserName[0]}}</view>
+        </view>
+      </block>
+      <view wx:else class="chatview-empty">暂无消息，发送第一条吧~</view>
+    </scroll-view>
+    <view class="chatview-send">
+      <input class="chatview-input" placeholder="输入消息..." value="{{chatText}}" bindinput="onChatInput" confirm-type="send" bindconfirm="onSendMsg" adjust-position="{{true}}" cursor-spacing="10" />
+      <button class="chatview-btn" bindtap="onSendMsg" size="mini">发送</button>
+    </view>
+  </view>
+</block>

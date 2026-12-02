@@ -1,0 +1,95 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">工具箱</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+
+<view class="container">
+  <!-- 工具 Tab -->
+  <view class="tool-tabs">
+    <view class="tool-tab {{toolTab == 'voyage' ? 'tt-on' : ''}}" bindtap="switchTool" data-t="voyage">⛵ 航次</view>
+    <view class="tool-tab {{toolTab == 'fuel' ? 'tt-on' : ''}}" bindtap="switchTool" data-t="fuel">⛽ 油耗</view>
+    <view class="tool-tab {{toolTab == 'convert' ? 'tt-on' : ''}}" bindtap="switchTool" data-t="convert">📏 换算</view>
+    <view class="tool-tab {{toolTab == 'spec' ? 'tt-on' : ''}}" bindtap="switchTool" data-t="spec">📋 规范</view>
+  </view>
+
+  <!-- 航次计算 -->
+  <block wx:if="{{toolTab == 'voyage'}}">
+    <view class="tool-card">
+      <text class="tool-card-title">航次计算</text>
+      <view class="form-group">
+        <view class="form-label">航程距离（海里）</view>
+        <input class="form-input" type="digit" placeholder="输入距离" value="{{voyageDistance}}" data-f="voyageDistance" bindinput="onInput" />
+      </view>
+      <view class="form-group">
+        <view class="form-label">平均航速（节）</view>
+        <input class="form-input" type="digit" placeholder="输入航速" value="{{voyageSpeed}}" data-f="voyageSpeed" bindinput="onInput" />
+      </view>
+      <button class="btn-primary" bindtap="calcVoyage" style="width:100%;">计算航时</button>
+      <view class="tool-result" wx:if="{{voyageResult}}">
+        <text class="tool-result-label">预计航行时间</text>
+        <text class="tool-result-value">{{voyageResult}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 油耗估算 -->
+  <block wx:if="{{toolTab == 'fuel'}}">
+    <view class="tool-card">
+      <text class="tool-card-title">油耗估算</text>
+      <view class="form-group">
+        <view class="form-label">航程距离（海里）</view>
+        <input class="form-input" type="digit" placeholder="输入距离" value="{{fuelDistance}}" data-f="fuelDistance" bindinput="onInput" />
+      </view>
+      <view class="form-group">
+        <view class="form-label">每海里油耗（吨/海里）</view>
+        <input class="form-input" type="digit" placeholder="输入油耗率" value="{{fuelRate}}" data-f="fuelRate" bindinput="onInput" />
+      </view>
+      <button class="btn-primary" bindtap="calcFuel" style="width:100%;">估算油耗</button>
+      <view class="tool-result" wx:if="{{fuelResult}}">
+        <text class="tool-result-label">预计总油耗</text>
+        <text class="tool-result-value">{{fuelResult}} 吨</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 单位换算 -->
+  <block wx:if="{{toolTab == 'convert'}}">
+    <view class="tool-card">
+      <text class="tool-card-title">单位换算</text>
+      <view class="form-group">
+        <view class="form-label">海里 ↔ 公里（1海里=1.852公里）</view>
+        <input class="form-input" type="digit" placeholder="输入海里" value="{{nm}}" data-f="nm" bindinput="onConvertInput" />
+        <view class="conv-result">{{nm}} 海里 = {{nmKm}} 公里</view>
+      </view>
+      <view class="form-group">
+        <view class="form-label">节 ↔ 公里/时（1节=1.852km/h）</view>
+        <input class="form-input" type="digit" placeholder="输入节" value="{{knot}}" data-f="knot" bindinput="onConvertInput" />
+        <view class="conv-result">{{knot}} 节 = {{knotKmh}} 公里/时</view>
+      </view>
+      <view class="form-group">
+        <view class="form-label">米 ↔ 英尺（1米=3.28084英尺）</view>
+        <input class="form-input" type="digit" placeholder="输入米" value="{{meter}}" data-f="meter" bindinput="onConvertInput" />
+        <view class="conv-result">{{meter}} 米 = {{meterFt}} 英尺</view>
+      </view>
+      <view class="form-group">
+        <view class="form-label">吨 ↔ 磅（1吨=2204.62磅）</view>
+        <input class="form-input" type="digit" placeholder="输入吨" value="{{ton}}" data-f="ton" bindinput="onConvertInput" />
+        <view class="conv-result">{{ton}} 吨 = {{tonLb}} 磅</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 船舶规范 -->
+  <block wx:if="{{toolTab == 'spec'}}">
+    <view class="tool-card" wx:for="{{specList}}" wx:key="name">
+      <text class="spec-name">{{item.name}}</text>
+      <view class="spec-row"><text class="spec-lbl">船长</text><text class="spec-val">{{item.length}}</text></view>
+      <view class="spec-row"><text class="spec-lbl">船宽</text><text class="spec-val">{{item.width}}</text></view>
+      <view class="spec-row"><text class="spec-lbl">载重吨</text><text class="spec-val">{{item.dwt}}</text></view>
+      <view class="spec-row"><text class="spec-lbl">典型航速</text><text class="spec-val">{{item.speed}}</text></view>
+    </view>
+  </block>
+</view>

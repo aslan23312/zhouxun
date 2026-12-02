@@ -1,0 +1,30 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">{{title}}</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+
+<view class="container">
+  <!-- 分类 Tab：按文章类型筛选 -->
+  <view class="cat-tabs">
+    <view class="cat-tab {{typeFilter == 'all' ? 'ct-on' : ''}}" bindtap="onTypeFilter" data-t="all">全部</view>
+    <view class="cat-tab {{typeFilter == 'news' ? 'ct-on' : ''}}" bindtap="onTypeFilter" data-t="news">新闻</view>
+    <view class="cat-tab {{typeFilter == 'knowledge' ? 'ct-on' : ''}}" bindtap="onTypeFilter" data-t="knowledge">知识</view>
+    <view class="cat-tab {{typeFilter == 'info' ? 'ct-on' : ''}}" bindtap="onTypeFilter" data-t="info">资讯</view>
+  </view>
+
+  <view class="cat-summary">共 {{total}} 篇相关文章</view>
+
+  <block wx:if="{{list.length > 0}}">
+    <article-card wx:for="{{list}}" wx:key="id" article="{{item}}" />
+  </block>
+
+  <view class="empty" wx:if="{{list.length == 0 && !loading}}">
+    <text class="empty-icon">📭</text>
+    <text>暂无相关文章</text>
+  </view>
+
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+</view>

@@ -1,0 +1,86 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <text class="nav-title">船舶新闻</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索新闻..." value="{{keyword}}" bindconfirm="onSearch" confirm-type="search" />
+      <text class="search-clear" wx:if="{{keyword}}" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 工具箱快捷入口 -->
+  <view class="quick-tools" bindtap="goTools">
+    <view class="qt-item">⛵ 航次计算</view>
+    <view class="qt-item">⛽ 油耗估算</view>
+    <view class="qt-item">📏 单位换算</view>
+    <view class="qt-more">工具箱 ›</view>
+  </view>
+
+  <!-- 轮播海报 -->
+  <swiper class="banner" indicator-dots="{{true}}" autoplay="{{true}}" interval="4000" duration="500" circular="{{true}}">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image class="banner-img" src="{{item.cover_image}}" mode="aspectFill" bindtap="onBannerTap" data-id="{{item.id}}" />
+      <view class="banner-title">{{item.title}}</view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 文章列表头 -->
+  <view class="section-hd">
+    <text class="section-title">{{keyword ? '搜索结果' : '最新新闻'}}</text>
+    <text wx:if="{{keyword}}" class="section-sub">共 {{total}} 篇相关文章</text>
+  </view>
+
+  <block wx:if="{{list.length > 0}}">
+    <article-card wx:for="{{list}}" wx:key="id" article="{{item}}" />
+  </block>
+
+  <view class="empty" wx:if="{{list.length == 0 && !loading}}">
+    <text class="empty-icon">📰</text>
+    <text>{{keyword ? '未找到相关新闻' : '暂无新闻'}}</text>
+  </view>
+
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  <view class="load-more" wx:if="{{noMore && list.length > 0}}">没有更多了</view>
+
+  <!-- 猜你喜欢 -->
+  <view wx:if="{{recommend.length > 0 && !keyword}}">
+    <view class="section-hd" style="margin-top:20rpx;">
+      <text class="section-title">猜你喜欢</text>
+      <text class="section-sub">为你推荐</text>
+    </view>
+    <article-card wx:for="{{recommend}}" wx:key="id" article="{{item}}" />
+  </view>
+</view>
+
+<!-- 隐私授权弹窗 -->
+<view class="guide-mask" wx:if="{{showPrivacy}}">
+  <view class="guide-card" style="padding-bottom:24rpx;">
+    <text class="guide-icon">🔒</text>
+    <text class="guide-title">隐私保护提示</text>
+    <text class="guide-desc">为提供更好的服务，我们会收集您的账号信息、浏览记录与互动数据。所有信息仅用于功能优化，不会泄露给第三方。请阅读并同意隐私政策后继续使用。</text>
+    <button class="btn-primary" bindtap="agreePrivacy" style="width:100%;margin-top:24rpx;">同意并继续</button>
+    <view class="guide-skip" bindtap="refusePrivacy">拒绝</view>
+  </view>
+</view>
+
+<!-- 新用户引导蒙层 -->
+<view class="guide-mask" wx:if="{{showGuide}}">
+  <view class="guide-card">
+    <text class="guide-icon">{{guideStep == 0 ? '📰' : (guideStep == 1 ? '🔍' : '✍️')}}</text>
+    <text class="guide-title">{{guideStep == 0 ? '浏览船舶资讯' : (guideStep == 1 ? '搜索与收藏' : '互动与交流')}}</text>
+    <text class="guide-desc">{{guideStep == 0 ? '最新船舶新闻、知识、行业资讯，一屏掌握' : (guideStep == 1 ? '关键词搜索精准内容，收藏感兴趣的文章' : '发布文章、评论点赞、私信作者交流')}}</text>
+    <view class="guide-dots">
+      <view class="guide-dot {{guideStep == 0 ? 'guide-dot-on' : ''}}"></view>
+      <view class="guide-dot {{guideStep == 1 ? 'guide-dot-on' : ''}}"></view>
+      <view class="guide-dot {{guideStep == 2 ? 'guide-dot-on' : ''}}"></view>
+    </view>
+    <button class="btn-primary" bindtap="guideNext" style="width:100%;margin-top:24rpx;">{{guideStep >= 2 ? '开始使用' : '下一步'}}</button>
+    <view class="guide-skip" bindtap="guideSkip">跳过引导</view>
+  </view>
+</view>

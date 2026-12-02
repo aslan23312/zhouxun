@@ -1,0 +1,106 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">服务对接</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+
+<!-- 右下角悬浮圆钮 -->
+<view class="fab" wx:if="{{view == 'list'}}" bindtap="onFabTap">
+  <text class="fab-icon">＋</text>
+</view>
+
+<!-- 服务列表 -->
+<view class="container" wx:if="{{view == 'list'}}">
+  <view class="svc-filters">
+    <text class="svc-filter {{filter == 'repair' ? 'sf-on' : ''}}" bindtap="onFilter" data-f="repair">维修</text>
+    <text class="svc-filter {{filter == 'inspect' ? 'sf-on' : ''}}" bindtap="onFilter" data-f="inspect">检测</text>
+    <text class="svc-filter {{filter == 'rent' ? 'sf-on' : ''}}" bindtap="onFilter" data-f="rent">租赁</text>
+  </view>
+
+  <view class="svc-card" wx:for="{{svcList}}" wx:key="id" bindtap="onSvcTap" data-id="{{item.id}}">
+    <view class="svc-top">
+      <text class="svc-name">{{item.name}}</text>
+      <text class="svc-rating">⭐ {{item.rating}}</text>
+    </view>
+    <text class="svc-provider">{{item.provider}}</text>
+    <view class="svc-foot">
+      <text class="svc-scope">{{item.scope}}</text>
+      <text class="svc-price">{{item.price}}</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{svcList.length == 0}}"><text class="empty-icon">🛠️</text><text>暂无服务</text></view>
+</view>
+
+<!-- 服务详情 -->
+<view class="container" wx:if="{{view == 'detail'}}">
+  <view class="tool-card">
+    <text class="svc-detail-name">{{currentSvc.name}}</text>
+    <text class="svc-detail-provider">{{currentSvc.provider}} · ⭐ {{currentSvc.rating}}</text>
+    <text class="svc-detail-price">{{currentSvc.price}}</text>
+    <view class="svc-detail-sec">
+      <text class="svc-detail-lbl">服务范围</text>
+      <text class="svc-detail-txt">{{currentSvc.scope}}</text>
+    </view>
+    <view class="svc-detail-sec">
+      <text class="svc-detail-lbl">服务详情</text>
+      <text class="svc-detail-txt">{{currentSvc.description}}</text>
+    </view>
+    <button class="btn-primary" bindtap="goBook" style="width:100%;">在线预约</button>
+  </view>
+</view>
+
+<!-- 预约 -->
+<view class="container" wx:if="{{view == 'book'}}">
+  <view class="tool-card">
+    <text class="tool-card-title">预约 {{currentSvc.name}}</text>
+    <view class="form-group"><view class="form-label">预约时间 *</view><input class="form-input" placeholder="如：2026-09-01" value="{{bookTime}}" data-f="bookTime" bindinput="onBookInput" /></view>
+    <view class="form-group"><view class="form-label">联系方式 *</view><input class="form-input" placeholder="手机号" value="{{bookContact}}" data-f="bookContact" bindinput="onBookInput" /></view>
+    <view class="form-group"><view class="form-label">船舶信息</view><input class="form-input" placeholder="船名/船型/吨位" value="{{bookShip}}" data-f="bookShip" bindinput="onBookInput" /></view>
+    <button class="btn-primary" bindtap="onSubmitBook" style="width:100%;">提交预约</button>
+    <button class="btn-outline" bindtap="goBack" style="width:100%;margin-top:12rpx;">取消</button>
+  </view>
+</view>
+
+<!-- 我的预约 -->
+<view class="container" wx:if="{{view == 'orders'}}">
+  <view class="order-item" wx:for="{{orderList}}" wx:key="id">
+    <view class="order-info">
+      <text class="order-title">{{item.service_name}}</text>
+      <text class="order-meta">{{item.provider}} · {{item.reserve_time}}</text>
+      <text class="order-status">{{item.status == 'pending' ? '待确认' : (item.status == 'confirmed' ? '已确认' : '已完成')}}</text>
+    </view>
+    <text wx:if="{{item.status == 'pending'}}" class="order-cancel" bindtap="onCancelOrder" data-id="{{item.id}}">取消</text>
+  </view>
+  <view class="empty" wx:if="{{orderList.length == 0}}"><text class="empty-icon">📅</text><text>暂无预约</text></view>
+</view>
+
+<!-- 发布服务 -->
+<view class="container" wx:if="{{view == 'publish'}}">
+  <view class="tool-card">
+    <text class="tool-card-title">{{editSvcId > 0 ? '编辑服务' : '发布服务'}}</text>
+    <view class="form-group"><view class="form-label">服务名称 *</view><input class="form-input" placeholder="如：船舶维修保养" value="{{pubName}}" data-f="Name" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">服务商</view><input class="form-input" placeholder="公司/团队名称" value="{{pubProvider}}" data-f="Provider" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">价格</view><input class="form-input" placeholder="如：面议/2000元起" value="{{pubPrice}}" data-f="Price" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">服务范围</view><input class="form-input" placeholder="如：轮机维修、船体除锈" value="{{pubScope}}" data-f="Scope" bindinput="onPubInput" /></view>
+    <view class="form-group"><view class="form-label">服务详情</view><textarea class="form-textarea" placeholder="服务详情..." value="{{pubDesc}}" data-f="Desc" bindinput="onPubInput" /></view>
+    <button class="btn-primary" bindtap="onPublish" style="width:100%;">{{editSvcId > 0 ? '保存' : '发布'}}</button>
+    <button class="btn-outline" bindtap="goBack" style="width:100%;margin-top:12rpx;">取消</button>
+  </view>
+</view>
+
+<!-- 我的服务 -->
+<view class="container" wx:if="{{view == 'mysvcs'}}">
+  <view class="order-item" wx:for="{{mySvcs}}" wx:key="id">
+    <view class="order-info">
+      <text class="order-title">{{item.name}}</text>
+      <text class="order-meta">{{item.provider}} · {{item.price}}</text>
+    </view>
+    <view class="myjob-ops">
+      <text class="myjob-op" bindtap="onEditSvc" data-id="{{item.id}}">编辑</text>
+      <text class="myjob-op myjob-op-del" bindtap="onDeleteSvc" data-id="{{item.id}}">删除</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{mySvcs.length == 0}}"><text class="empty-icon">🛠️</text><text>还没有发布服务</text></view>
+</view>

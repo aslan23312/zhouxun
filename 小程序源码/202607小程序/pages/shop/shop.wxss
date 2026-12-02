@@ -1,0 +1,105 @@
+/* 自定义导航栏 */
+.custom-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 99; background: #4A90D9; }
+.nav-body { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
+.nav-title { color: #fff; font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+.nav-back { position: absolute; left: 0; top: 0; bottom: 0; width: 88rpx; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 40rpx; line-height: 1; }
+.nav-right { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; gap: 16rpx; }
+.nav-cart { color: #fff; font-size: 30rpx; }
+.nav-orders { color: #fff; font-size: 26rpx; }
+
+/* 右下角悬浮圆钮 */
+.fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 80rpx;
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: #4A90D9;
+  box-shadow: 0 6rpx 20rpx rgba(74,144,217,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.fab-icon { font-size: 48rpx; }
+
+/* 分类 */
+.shop-filters { display: flex; gap: 10rpx; margin-bottom: 16rpx; }
+.shop-filter {
+  padding: 8rpx 24rpx; background: #fff;
+  border-radius: 26rpx; font-size: 24rpx; color: #8C9FB0;
+}
+.sf-on { background: #4A90D9; color: #fff; font-weight: bold; }
+
+/* 商品卡片 */
+.product-card {
+  display: flex; gap: 16rpx;
+  background: #fff; border-radius: 14rpx;
+  padding: 20rpx; margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74,144,217,0.06);
+}
+.product-img { width: 200rpx; height: 160rpx; border-radius: 10rpx; flex-shrink: 0; }
+.product-info { flex: 1; display: flex; flex-direction: column; }
+.product-title { font-size: 30rpx; font-weight: bold; color: #333; }
+.product-intro {
+  font-size: 24rpx; color: #8C9FB0; flex: 1; margin: 6rpx 0;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.product-foot { display: flex; justify-content: space-between; align-items: center; }
+.product-price { font-size: 32rpx; font-weight: bold; color: #E05555; }
+.product-stock { font-size: 22rpx; color: #A0B4C8; }
+
+/* 详情 */
+.detail-img { width: 100%; height: 400rpx; border-radius: 14rpx; margin-bottom: 20rpx; }
+.detail-title { font-size: 36rpx; font-weight: bold; color: #333; display: block; }
+.detail-price { font-size: 44rpx; font-weight: bold; color: #E05555; display: block; margin: 12rpx 0; }
+.detail-stock { font-size: 24rpx; color: #A0B4C8; }
+.detail-intro { font-size: 28rpx; color: #555; line-height: 1.8; margin: 16rpx 0 24rpx; }
+.detail-actions { display: flex; gap: 16rpx; }
+
+/* 购物车 */
+.cart-item {
+  display: flex; align-items: center; gap: 16rpx;
+  background: #fff; border-radius: 14rpx;
+  padding: 20rpx; margin-bottom: 12rpx;
+}
+.cart-img { width: 100rpx; height: 100rpx; border-radius: 10rpx; flex-shrink: 0; }
+.cart-info { flex: 1; }
+.cart-title { font-size: 28rpx; color: #333; display: block; }
+.cart-price { font-size: 24rpx; color: #E05555; margin-top: 6rpx; display: block; }
+.cart-del { font-size: 24rpx; color: #E05555; padding: 8rpx 16rpx; }
+
+.cart-checkout {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #EEF2F6;
+  z-index: 50;
+}
+.cart-total { font-size: 26rpx; color: #555; }
+
+/* 订单 */
+.order-item {
+  display: flex; gap: 16rpx;
+  background: #fff; border-radius: 14rpx;
+  padding: 20rpx; margin-bottom: 12rpx;
+}
+.order-img { width: 100rpx; height: 100rpx; border-radius: 10rpx; flex-shrink: 0; }
+.order-info { flex: 1; }
+.order-title { font-size: 28rpx; color: #333; display: block; }
+.order-meta { font-size: 24rpx; color: #8C9FB0; margin-top: 6rpx; display: block; }
+.order-status { font-size: 22rpx; color: #4A90D9; margin-top: 6rpx; display: block; }
+.myjob-ops { display: flex; gap: 20rpx; margin-top: 10rpx; }
+.myjob-op { font-size: 24rpx; color: #4A90D9; padding: 4rpx 16rpx; }
+.myjob-op-del { color: #E05555; }
+
+/* 下单卡片 */
+.tool-card {
+  background: #fff; border-radius: 14rpx;
+  padding: 28rpx; margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74,144,217,0.06);
+}
+.tool-card-title { font-size: 30rpx; font-weight: bold; color: #333; display: block; margin-bottom: 20rpx; }

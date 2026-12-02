@@ -1,0 +1,104 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">管理后台</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+
+<view class="container">
+  <!-- 统计概览 -->
+  <view class="admin-stats">
+    <view class="admin-stat">
+      <text class="admin-stat-num">{{stats.users || 0}}</text>
+      <text class="admin-stat-lbl">用户</text>
+    </view>
+    <view class="admin-stat">
+      <text class="admin-stat-num">{{stats.articles || 0}}</text>
+      <text class="admin-stat-lbl">文章</text>
+    </view>
+    <view class="admin-stat">
+      <text class="admin-stat-num">{{stats.comments || 0}}</text>
+      <text class="admin-stat-lbl">评论</text>
+    </view>
+    <view class="admin-stat">
+      <text class="admin-stat-num">{{stats.feedback || 0}}</text>
+      <text class="admin-stat-lbl">反馈</text>
+    </view>
+  </view>
+
+  <!-- Tab -->
+  <view class="admin-tabs">
+    <view class="admin-tab {{adminTab == 'feedback' ? 'at-on' : ''}}" bindtap="switchAdminTab" data-t="feedback">意见反馈</view>
+    <view class="admin-tab {{adminTab == 'audit' ? 'at-on' : ''}}" bindtap="switchAdminTab" data-t="audit">内容审核</view>
+    <view class="admin-tab {{adminTab == 'articles' ? 'at-on' : ''}}" bindtap="switchAdminTab" data-t="articles">文章管理</view>
+  </view>
+
+  <!-- 反馈列表 -->
+  <block wx:if="{{adminTab == 'feedback'}}">
+    <view class="fb-item" wx:for="{{feedbackList}}" wx:key="id">
+      <view class="fb-head">
+        <text class="fb-user">{{item.username}}</text>
+        <text class="fb-time">{{item.created_at}}</text>
+      </view>
+      <text class="fb-content">{{item.content}}</text>
+      <view class="fb-reply" wx:if="{{item.reply}}">
+        <text class="fb-reply-lbl">客服回复：</text>
+        <text class="fb-reply-txt">{{item.reply}}</text>
+      </view>
+      <view class="fb-actions" wx:if="{{!item.reply}}">
+        <button class="fb-reply-btn" bindtap="onReplyFeedback" data-id="{{item.id}}" size="mini">回复</button>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{feedbackList.length == 0}}"><text class="empty-icon">📭</text><text>暂无反馈</text></view>
+  </block>
+
+  <!-- 内容审核 -->
+  <block wx:if="{{adminTab == 'audit'}}">
+    <view class="audit-filter">
+      <view class="audit-tabs">
+        <text class="audit-tab {{auditFilter == 'pending' ? 'on' : ''}}" bindtap="onAuditFilter" data-f="pending">待审核</text>
+        <text class="audit-tab {{auditFilter == 'approved' ? 'on' : ''}}" bindtap="onAuditFilter" data-f="approved">已发布</text>
+        <text class="audit-tab {{auditFilter == 'all' ? 'on' : ''}}" bindtap="onAuditFilter" data-f="all">全部</text>
+      </view>
+      <input class="audit-search-input" placeholder="🔍 搜索内容..." value="{{auditKeyword}}" bindconfirm="onAuditSearch" confirm-type="search" />
+    </view>
+
+    <!-- 类型分类筛选 -->
+    <scroll-view class="audit-type-scroll" scroll-x="true">
+      <view class="audit-type-tabs">
+        <text class="audit-type-tab {{auditType == '' ? 'on' : ''}}" bindtap="onAuditType" data-t="">全部</text>
+        <text class="audit-type-tab {{auditType == 'article' ? 'on' : ''}}" bindtap="onAuditType" data-t="article">文章</text>
+        <text class="audit-type-tab {{auditType == 'comment' ? 'on' : ''}}" bindtap="onAuditType" data-t="comment">评论</text>
+        <text class="audit-type-tab {{auditType == 'product' ? 'on' : ''}}" bindtap="onAuditType" data-t="product">商品</text>
+        <text class="audit-type-tab {{auditType == 'job' ? 'on' : ''}}" bindtap="onAuditType" data-t="job">职位</text>
+        <text class="audit-type-tab {{auditType == 'service' ? 'on' : ''}}" bindtap="onAuditType" data-t="service">服务</text>
+        <text class="audit-type-tab {{auditType == 'trade' ? 'on' : ''}}" bindtap="onAuditType" data-t="trade">交易</text>
+      </view>
+    </scroll-view>
+
+    <view class="am-item" wx:for="{{pendingList}}" wx:key="id" bindtap="onViewItem" data-type="{{item.type}}" data-id="{{item.id}}" data-title="{{item.title}}">
+      <text class="am-title">{{item.title}}</text>
+      <text class="am-author">{{item.typeName}} · {{item.isApproved ? '已发布' : (item.status == 'rejected' || item.status == 'off' ? '已驳回' : '待审核')}}</text>
+      <text wx:if="{{item.reject_reason}}" class="am-reject">驳回原因：{{item.reject_reason}}</text>
+      <view class="audit-ops">
+        <button wx:if="{{!item.isApproved}}" class="audit-pass" catchtap="onAudit" data-id="{{item.id}}" data-type="{{item.type}}" size="mini">通过</button>
+        <button wx:if="{{!item.isApproved}}" class="audit-reject" catchtap="onAuditReject" data-id="{{item.id}}" data-type="{{item.type}}" size="mini">驳回</button>
+        <button wx:if="{{item.isApproved}}" class="audit-reject" catchtap="onAuditReject" data-id="{{item.id}}" data-type="{{item.type}}" size="mini">下架</button>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{pendingList.length == 0}}"><text class="empty-icon">📭</text><text>暂无内容</text></view>
+  </block>
+
+  <!-- 文章管理 -->
+  <block wx:if="{{adminTab == 'articles'}}">
+    <view class="am-item" wx:for="{{articleList}}" wx:key="id">
+      <text class="am-title">{{item.title}}</text>
+      <view class="am-foot">
+        <text class="am-status {{item.deleted_at ? 'am-off' : 'am-on'}}">{{item.deleted_at ? '已下架' : '在架'}}</text>
+        <text class="am-toggle" bindtap="onToggleArticle" data-id="{{item.id}}">{{item.deleted_at ? '上架' : '下架'}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{articleList.length == 0}}"><text class="empty-icon">📄</text><text>暂无文章</text></view>
+  </block>
+</view>

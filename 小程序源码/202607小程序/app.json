@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/knowledge/knowledge",
+    "pages/info/info",
+    "pages/user/user",
+    "pages/detail/detail",
+    "pages/author/author",
+    "pages/admin/admin",
+    "pages/tools/tools",
+    "pages/course/course",
+    "pages/trade/trade",
+    "pages/member/member",
+    "pages/shop/shop",
+    "pages/job/job",
+    "pages/service/service",
+    "pages/category/category",
+    "pages/certify/certify"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#4A90D9",
+    "navigationBarTitleText": "舟讯",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F0F4F8",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#A0B4C8",
+    "selectedColor": "#4A90D9",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "新闻",
+        "iconPath": "pages/resourse/pic/1.png",
+        "selectedIconPath": "pages/resourse/pic/3.png"
+      },
+      {
+        "pagePath": "pages/knowledge/knowledge",
+        "text": "知识",
+        "iconPath": "pages/resourse/pic/4.png",
+        "selectedIconPath": "pages/resourse/pic/3.png"
+      },
+      {
+        "pagePath": "pages/info/info",
+        "text": "船舶",
+        "iconPath": "pages/resourse/pic/5.png",
+        "selectedIconPath": "pages/resourse/pic/3.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "pages/resourse/pic/2.png",
+        "selectedIconPath": "pages/resourse/pic/3.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "article-card": "/components/article-card/article-card"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

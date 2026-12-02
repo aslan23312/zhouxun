@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "article-card": "/components/article-card/article-card"
+  },
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true
+}

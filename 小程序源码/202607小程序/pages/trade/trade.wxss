@@ -1,0 +1,81 @@
+/* 自定义导航栏 */
+.custom-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 99; background: #4A90D9; }
+.nav-body { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
+.nav-title { color: #fff; font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+.nav-back { position: absolute; left: 0; top: 0; bottom: 0; width: 88rpx; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 40rpx; line-height: 1; }
+
+/* 工具栏 */
+.trade-filters { display: flex; gap: 10rpx; margin-bottom: 16rpx; }
+.trade-filter {
+  padding: 8rpx 24rpx; background: #fff;
+  border-radius: 26rpx; font-size: 24rpx; color: #8C9FB0;
+}
+.tf-on { background: #4A90D9; color: #fff; font-weight: bold; }
+
+/* 右下角悬浮圆钮 */
+.fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 80rpx;
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: #4A90D9;
+  box-shadow: 0 6rpx 20rpx rgba(74,144,217,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.fab-icon { font-size: 56rpx; color: #fff; line-height: 1; }
+
+/* 我的发布状态 */
+.trade-status-row { margin-top: 8rpx; }
+.trade-status { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 20rpx; }
+.ts-on { background: #E8F5E9; color: #2E7D32; }
+.ts-sold { background: #E8F0FA; color: #4A90D9; }
+.ts-off { background: #F5F5F5; color: #9E9E9E; }
+.trade-ops { display: flex; flex-direction: column; gap: 12rpx; align-items: flex-end; }
+.trade-op { font-size: 24rpx; color: #4A90D9; padding: 6rpx 16rpx; }
+.trade-op-off { color: #E05555; }
+
+/* 交易卡片 */
+.trade-card {
+  display: flex; gap: 16rpx;
+  background: #fff; border-radius: 14rpx;
+  padding: 20rpx; margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74,144,217,0.06);
+}
+.trade-img {
+  width: 200rpx; height: 140rpx; border-radius: 10rpx; flex-shrink: 0;
+}
+.trade-info { flex: 1; display: flex; flex-direction: column; }
+.trade-title { font-size: 30rpx; font-weight: bold; color: #333; }
+.trade-desc {
+  font-size: 24rpx; color: #8C9FB0; flex: 1; margin: 6rpx 0;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.trade-foot { display: flex; justify-content: space-between; align-items: center; }
+.trade-price { font-size: 30rpx; font-weight: bold; color: #E05555; }
+.trade-seller { font-size: 22rpx; color: #A0B4C8; }
+
+/* 发布卡片 */
+.tool-card {
+  background: #fff; border-radius: 14rpx;
+  padding: 28rpx; margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74,144,217,0.06);
+}
+
+/* 详情 */
+.trade-detail-img { width: 100%; height: 360rpx; border-radius: 14rpx; margin-bottom: 20rpx; }
+.trade-detail-title { font-size: 36rpx; font-weight: bold; color: #333; display: block; }
+.trade-detail-price { font-size: 40rpx; font-weight: bold; color: #E05555; display: block; margin: 12rpx 0; }
+.trade-detail-meta {
+  display: flex; justify-content: space-between;
+  font-size: 24rpx; color: #A0B4C8; margin-bottom: 16rpx;
+}
+.trade-detail-desc {
+  background: #fff; border-radius: 14rpx;
+  padding: 28rpx; font-size: 28rpx; color: #555;
+  line-height: 1.8; margin-bottom: 20rpx;
+}

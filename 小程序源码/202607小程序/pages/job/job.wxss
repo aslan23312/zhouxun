@@ -1,0 +1,75 @@
+/* 自定义导航栏 */
+.custom-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 99; background: #4A90D9; }
+.nav-body { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
+.nav-title { color: #fff; font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+.nav-back { position: absolute; left: 0; top: 0; bottom: 0; width: 88rpx; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 40rpx; line-height: 1; }
+.nav-right { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; gap: 20rpx; }
+.nav-link { color: #fff; font-size: 26rpx; }
+
+/* 右下角悬浮圆钮 */
+.fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 80rpx;
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: #4A90D9;
+  box-shadow: 0 6rpx 20rpx rgba(74,144,217,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.fab-icon { font-size: 48rpx; }
+
+/* 筛选 */
+.job-filters { display: flex; gap: 10rpx; margin-bottom: 16rpx; }
+.job-filter {
+  padding: 8rpx 24rpx; background: #fff;
+  border-radius: 26rpx; font-size: 24rpx; color: #8C9FB0;
+}
+.jf-on { background: #4A90D9; color: #fff; font-weight: bold; }
+
+/* 职位卡片 */
+.job-card {
+  background: #fff; border-radius: 14rpx;
+  padding: 24rpx; margin-bottom: 14rpx;
+  box-shadow: 0 2rpx 10rpx rgba(74,144,217,0.05);
+}
+.job-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.job-title { font-size: 30rpx; font-weight: bold; color: #333; }
+.job-salary { font-size: 28rpx; font-weight: bold; color: #E05555; }
+.job-company { font-size: 24rpx; color: #8C9FB0; }
+
+/* 详情 */
+.tool-card {
+  background: #fff; border-radius: 14rpx;
+  padding: 28rpx; margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74,144,217,0.06);
+}
+.tool-card-title { font-size: 30rpx; font-weight: bold; color: #333; display: block; margin-bottom: 20rpx; }
+.job-detail-title { font-size: 36rpx; font-weight: bold; color: #333; display: block; }
+.job-detail-salary { font-size: 40rpx; font-weight: bold; color: #E05555; display: block; margin: 12rpx 0; }
+.job-detail-meta { display: flex; justify-content: space-between; font-size: 24rpx; color: #A0B4C8; margin-bottom: 20rpx; }
+.job-detail-sec { margin-bottom: 20rpx; }
+.job-detail-lbl { font-size: 28rpx; font-weight: bold; color: #333; display: block; margin-bottom: 8rpx; }
+.job-detail-txt { font-size: 26rpx; color: #555; line-height: 1.7; display: block; }
+
+/* 投递记录 */
+.app-item {
+  background: #fff; border-radius: 14rpx;
+  padding: 24rpx; margin-bottom: 14rpx;
+  box-shadow: 0 2rpx 10rpx rgba(74,144,217,0.05);
+}
+.app-title { font-size: 28rpx; font-weight: bold; color: #333; display: block; }
+.app-foot { display: flex; justify-content: space-between; margin-top: 8rpx; }
+.app-company { font-size: 24rpx; color: #8C9FB0; }
+.app-status { font-size: 24rpx; color: #4A90D9; }
+.app-cancel {
+  font-size: 22rpx; color: #E05555;
+  padding: 4rpx 12rpx; flex-shrink: 0;
+}
+.myjob-ops { display: flex; gap: 20rpx; margin-top: 10rpx; }
+.myjob-op { font-size: 24rpx; color: #4A90D9; padding: 4rpx 16rpx; }
+.myjob-op-del { color: #E05555; }

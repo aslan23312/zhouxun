@@ -1,0 +1,78 @@
+/* 自定义导航栏 */
+.custom-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 99; background: #4A90D9; }
+.nav-body { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
+.nav-title { color: #fff; font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+.nav-back { position: absolute; left: 0; top: 0; bottom: 0; width: 88rpx; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 40rpx; line-height: 1; }
+.nav-right { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
+.nav-link { color: #fff; font-size: 26rpx; }
+
+/* 右下角悬浮圆钮 */
+.fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 80rpx;
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: #4A90D9;
+  box-shadow: 0 6rpx 20rpx rgba(74,144,217,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.fab-icon { font-size: 48rpx; }
+
+/* 筛选 */
+.svc-filters { display: flex; gap: 10rpx; margin-bottom: 16rpx; }
+.svc-filter {
+  padding: 8rpx 24rpx; background: #fff;
+  border-radius: 26rpx; font-size: 24rpx; color: #8C9FB0;
+}
+.sf-on { background: #4A90D9; color: #fff; font-weight: bold; }
+
+/* 服务卡片 */
+.svc-card {
+  background: #fff; border-radius: 14rpx;
+  padding: 24rpx; margin-bottom: 14rpx;
+  box-shadow: 0 2rpx 10rpx rgba(74,144,217,0.05);
+}
+.svc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.svc-name { font-size: 30rpx; font-weight: bold; color: #333; }
+.svc-rating { font-size: 24rpx; color: #F5A623; }
+.svc-provider { font-size: 24rpx; color: #8C9FB0; display: block; }
+.svc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10rpx; }
+.svc-scope { font-size: 24rpx; color: #8C9FB0; flex: 1; }
+.svc-price { font-size: 26rpx; font-weight: bold; color: #E05555; }
+
+/* 详情 */
+.tool-card {
+  background: #fff; border-radius: 14rpx;
+  padding: 28rpx; margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74,144,217,0.06);
+}
+.tool-card-title { font-size: 30rpx; font-weight: bold; color: #333; display: block; margin-bottom: 20rpx; }
+.svc-detail-name { font-size: 36rpx; font-weight: bold; color: #333; display: block; }
+.svc-detail-provider { font-size: 24rpx; color: #8C9FB0; display: block; margin: 8rpx 0; }
+.svc-detail-price { font-size: 36rpx; font-weight: bold; color: #E05555; display: block; margin-bottom: 20rpx; }
+.svc-detail-sec { margin-bottom: 20rpx; }
+.svc-detail-lbl { font-size: 28rpx; font-weight: bold; color: #333; display: block; margin-bottom: 8rpx; }
+.svc-detail-txt { font-size: 26rpx; color: #555; line-height: 1.7; display: block; }
+
+/* 订单 */
+.order-item {
+  background: #fff; border-radius: 14rpx;
+  padding: 24rpx; margin-bottom: 14rpx;
+  box-shadow: 0 2rpx 10rpx rgba(74,144,217,0.05);
+}
+.order-info { display: flex; flex-direction: column; }
+.order-title { font-size: 28rpx; font-weight: bold; color: #333; }
+.order-meta { font-size: 24rpx; color: #8C9FB0; margin-top: 6rpx; }
+.order-status { font-size: 24rpx; color: #4A90D9; margin-top: 6rpx; }
+.order-cancel {
+  font-size: 24rpx; color: #E05555;
+  padding: 8rpx 16rpx; flex-shrink: 0;
+}
+.myjob-ops { display: flex; gap: 20rpx; margin-top: 10rpx; }
+.myjob-op { font-size: 24rpx; color: #4A90D9; padding: 4rpx 16rpx; }
+.myjob-op-del { color: #E05555; }

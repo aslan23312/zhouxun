@@ -1,0 +1,19 @@
+/* 自定义导航栏 */
+.custom-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 99; background: #4A90D9; }
+.nav-body { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
+.nav-title { color: #fff; font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+.nav-back { position: absolute; left: 0; top: 0; bottom: 0; width: 88rpx; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 40rpx; line-height: 1; }
+
+/* 分类 Tab */
+.cat-tabs {
+  display: flex; gap: 12rpx; margin-bottom: 12rpx;
+}
+.cat-tab {
+  padding: 10rpx 28rpx; background: #fff;
+  border-radius: 30rpx; font-size: 26rpx; color: #8C9FB0;
+}
+.ct-on { background: #4A90D9; color: #fff; font-weight: bold; }
+
+.cat-summary {
+  font-size: 24rpx; color: #A0B4C8; margin-bottom: 16rpx;
+}

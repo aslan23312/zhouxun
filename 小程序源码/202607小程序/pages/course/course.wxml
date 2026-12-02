@@ -1,0 +1,65 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">{{view == 'list' ? '在线课程' : (view == 'detail' ? '课程详情' : '课程学习')}}</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+
+<!-- 课程列表 -->
+<view class="container" wx:if="{{view == 'list'}}">
+  <!-- 我的课程入口 -->
+  <view class="my-course-entry" bindtap="switchMy" wx:if="{{isLogin}}">
+    <text>📚 我的课程</text>
+    <text>›</text>
+  </view>
+
+  <view class="course-card" wx:for="{{courseList}}" wx:key="id" bindtap="onCourseTap" data-id="{{item.id}}">
+    <image class="course-cover" src="{{item.cover_image}}" mode="aspectFill" />
+    <view class="course-info">
+      <text class="course-title">{{item.title}}</text>
+      <text class="course-intro">{{item.intro}}</text>
+      <view class="course-meta">
+        <text class="course-tag">{{item.price == 0 ? '免费' : '¥' + item.price}}</text>
+        <text class="course-count">{{item.chapter_count}} 章 · {{item.student_count}} 人学</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{courseList.length == 0}}"><text class="empty-icon">🎓</text><text>暂无课程</text></view>
+</view>
+
+<!-- 课程详情 -->
+<view class="container" wx:if="{{view == 'detail'}}">
+  <image class="detail-cover" src="{{currentCourse.cover_image}}" mode="aspectFill" />
+  <text class="detail-title">{{currentCourse.title}}</text>
+  <text class="detail-intro">{{currentCourse.intro}}</text>
+  <view class="detail-meta">
+    <text class="course-tag">{{currentCourse.price == 0 ? '免费课程' : '¥' + currentCourse.price}}</text>
+    <text>{{currentCourse.chapters.length}} 个章节</text>
+  </view>
+
+  <!-- 学习进度条 -->
+  <view class="progress-bar" wx:if="{{enrolled}}">
+    <view class="progress-fill" style="width:{{progressPercent}}%"></view>
+  </view>
+  <text class="progress-text" wx:if="{{enrolled}}">已学 {{learnedChapters.length}} / {{currentCourse.chapters.length}} 章</text>
+
+  <view class="chapter-hd">课程目录</view>
+  <view class="chapter-item" wx:for="{{currentCourse.chapters}}" wx:key="id" bindtap="onChapterTap" data-id="{{item.id}}">
+    <text class="chapter-no">{{index + 1}}</text>
+    <text class="chapter-title">{{item.title}}</text>
+    <text class="chapter-done" wx:if="{{item.done}}">✓ 已学</text>
+    <text class="chapter-arrow">›</text>
+  </view>
+
+  <button class="btn-primary" bindtap="onEnroll" style="width:100%;margin-top:20rpx;">{{enrolled ? '继续学习' : '立即报名'}}</button>
+</view>
+
+<!-- 章节学习 -->
+<view class="container" wx:if="{{view == 'study'}}">
+  <text class="study-title">{{currentChapter.title}}</text>
+  <text class="study-content">{{currentChapter.content}}</text>
+  <button class="btn-primary" bindtap="onMarkDone" style="width:100%;margin-top:20rpx;">标记本章完成</button>
+  <button class="btn-outline" bindtap="backToDetail" style="width:100%;margin-top:12rpx;">返回目录</button>
+</view>

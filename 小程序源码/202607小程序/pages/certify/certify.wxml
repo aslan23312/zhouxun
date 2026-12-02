@@ -1,0 +1,26 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">官方认证</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+
+<view class="container">
+  <!-- 认证状态 -->
+  <view class="cert-status">
+    <text class="cert-status-icon">{{statusIcon}}</text>
+    <text class="cert-status-title">{{statusText}}</text>
+    <text class="cert-status-sub">{{statusSub}}</text>
+  </view>
+
+  <!-- 认证表单（未认证或驳回时显示） -->
+  <view class="tool-card" wx:if="{{showForm}}">
+    <text class="tool-card-title">公司认证信息</text>
+    <view class="form-group"><view class="form-label">公司名称 *</view><input class="form-input" placeholder="请输入公司全称" value="{{companyName}}" bindinput="onInput" data-f="companyName" /></view>
+    <view class="form-group"><view class="form-label">营业执照号</view><input class="form-input" placeholder="统一社会信用代码" value="{{licenseNo}}" bindinput="onInput" data-f="licenseNo" /></view>
+    <view class="form-group"><view class="form-label">联系人/电话</view><input class="form-input" placeholder="联系方式" value="{{contact}}" bindinput="onInput" data-f="contact" /></view>
+    <button class="btn-primary" bindtap="onSubmit" style="width:100%;">提交认证</button>
+    <text class="cert-tip">认证审核通过后，即可发布招聘和服务，头像将显示官方认证标识</text>
+  </view>
+</view>

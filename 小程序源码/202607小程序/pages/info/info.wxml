@@ -1,0 +1,72 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <text class="nav-title">行业资讯</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索船舶相关文章..." value="{{keyword}}" bindconfirm="onSearch" confirm-type="search" />
+      <text class="search-clear" wx:if="{{keyword}}" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 业务入口（2x2 网格） -->
+  <view class="entry-grid">
+    <view class="entry-card" bindtap="goTrade">
+      <text class="entry-icon">🔄</text>
+      <text class="entry-title">二手交易</text>
+      <text class="entry-sub">船舶/设备买卖</text>
+    </view>
+    <view class="entry-card" bindtap="goJob">
+      <text class="entry-icon">💼</text>
+      <text class="entry-title">招聘求职</text>
+      <text class="entry-sub">船员/岸基岗位</text>
+    </view>
+    <view class="entry-card" bindtap="goService">
+      <text class="entry-icon">🛠️</text>
+      <text class="entry-title">服务对接</text>
+      <text class="entry-sub">维修/检测/租赁</text>
+    </view>
+    <view class="entry-card" bindtap="goShop">
+      <text class="entry-icon">🛒</text>
+      <text class="entry-title">船舶商城</text>
+      <text class="entry-sub">模型/资料/装备</text>
+    </view>
+  </view>
+
+  <view class="section-hd">
+    <text class="section-title">船舶分类</text>
+    <text class="section-sub">探索不同类型的船舶</text>
+  </view>
+
+  <!-- 船型网格 -->
+  <view class="ship-grid">
+    <view class="ship-card" wx:for="{{ships}}" wx:key="id" bindtap="onShipTap" data-keyword="{{item.keyword}}" data-name="{{item.name}}">
+      <image class="ship-img" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" catchtap="onPreviewImage" data-id="{{item.id}}" />
+      <view class="ship-info">
+        <text class="ship-name">{{item.name}}</text>
+        <text class="ship-desc">{{item.desc}}</text>
+        <text class="ship-count">查看相关文章 →</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 图片放大预览弹窗 -->
+<view class="preview-mask" wx:if="{{previewShip}}" bindtap="onClosePreview">
+  <view class="preview-panel" catchtap="noop">
+    <image class="preview-img" src="{{previewShip.image}}" mode="aspectFit" />
+    <view class="preview-info">
+      <text class="preview-name">{{previewShip.name}}</text>
+      <text class="preview-detail">{{previewShip.detail}}</text>
+      <view class="preview-actions">
+        <button class="btn-outline" bindtap="onClosePreview" style="flex:1;">关闭</button>
+        <button class="btn-primary" bindtap="goPreviewArticles" style="flex:1;">查看相关文章</button>
+      </view>
+    </view>
+  </view>
+</view>

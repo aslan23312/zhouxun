@@ -1,0 +1,85 @@
+<view class="custom-nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="nav-body">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">文章详情</text>
+  </view>
+</view>
+<view style="height:{{navHeight}}px"></view>
+<view class="container" wx:if="{{article}}">
+
+  <image wx:if="{{article.cover_image}}" class="cover" src="{{article.cover_image}}" mode="aspectFill" />
+
+  <view class="d-head">
+    <text class="tag tag-blue">{{article.type == 'news' ? '新闻' : (article.type == 'knowledge' ? '知识' : '资讯')}}</text>
+    <text class="d-date">{{article.created_at}}</text>
+  </view>
+
+  <view class="d-title">{{article.title}}</view>
+  <view class="d-author">作者 <text class="author-link" bindtap="onAuthorTap" data-id="{{article.author_id}}">{{article.author_name || '未知'}}</text></view>
+
+  <!-- 互动栏 -->
+  <view class="d-bar">
+    <view class="d-btn {{liked ? 'on' : ''}}" bindtap="onLike">{{liked ? '❤️' : '🤍'}} <text>{{article.like_count || 0}}</text></view>
+    <view class="d-btn {{favorited ? 'on' : ''}}" bindtap="onFav">{{favorited ? '⭐' : '☆'}} <text>{{article.favorite_count || 0}}</text></view>
+    <view class="d-btn">💬 <text>{{article.comment_count || 0}}</text></view>
+    <view class="d-btn">👁 <text>{{article.views || 0}}</text></view>
+  </view>
+
+  <!-- 正文 -->
+  <view class="d-content">{{article.content}}</view>
+
+  <!-- 生成海报 -->
+  <view class="poster-btn" bindtap="onGenPoster">
+    <text>🖼️ 生成分享海报</text>
+  </view>
+
+  <!-- 作者操作 -->
+  <view class="d-ops" wx:if="{{isAuthor}}">
+    <button class="btn-primary" bindtap="onEdit" style="flex:1;">编辑</button>
+    <button class="btn-danger" bindtap="onDelete" style="flex:1;">删除</button>
+  </view>
+
+  <!-- 评论 -->
+  <view class="cmt-box">
+    <view class="cmt-hd">评论 <text class="cmt-count">({{commentTotal}})</text></view>
+
+    <view class="cmt-send">
+      <input class="cmt-input" placeholder="写评论..." value="{{commentText}}" bindinput="onCommentInput" confirm-type="send" bindconfirm="onSubmitComment" />
+      <text class="cmt-btn" bindtap="onSubmitComment">发送</text>
+    </view>
+
+    <block wx:if="{{comments.length > 0}}">
+      <view class="cmt-item" wx:for="{{comments}}" wx:key="id">
+        <view class="cmt-face">{{item.username[0]}}</view>
+        <view class="cmt-body">
+          <view class="cmt-top">
+            <text class="cmt-name" bindtap="onAuthorTap" data-id="{{item.user_id}}">{{item.username}}</text>
+            <text class="cmt-time">{{item.created_at}}</text>
+          </view>
+          <text class="cmt-txt">{{item.content}}</text>
+        </view>
+        <!-- 自己发的评论：删除角标 -->
+        <text wx:if="{{item.user_id == currentUserId}}" class="cmt-del" bindtap="onDeleteComment" data-id="{{item.id}}">✕</text>
+      </view>
+    </block>
+
+    <view class="empty" wx:if="{{comments.length == 0}}" style="padding:40rpx 0;">
+      <text>还没有评论，来说两句吧</text>
+    </view>
+  </view>
+</view>
+
+<view class="container" wx:else>
+  <view class="empty" style="padding-top:200rpx;"><text>加载中...</text></view>
+</view>
+
+<!-- 海报弹窗 -->
+<view class="poster-mask" wx:if="{{showPoster}}" bindtap="onClosePoster">
+  <view class="poster-panel" catchtap="">
+    <canvas type="2d" id="posterCanvas" class="poster-canvas" style="width:600rpx;height:840rpx;"></canvas>
+    <view class="poster-actions">
+      <button class="btn-outline" bindtap="onClosePoster" style="flex:1;">取消</button>
+      <button class="btn-primary" bindtap="onSavePoster" style="flex:1;">保存海报</button>
+    </view>
+  </view>
+</view>
